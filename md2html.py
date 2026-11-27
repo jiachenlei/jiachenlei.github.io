@@ -1,3 +1,4 @@
+import sys
 import os
 from pathlib import Path
 
@@ -164,5 +165,6 @@ def finalize_blog_style(md_filename):
     print(f"✅ Finalized {html_filename} with Math and Typography styles.")
 
 if __name__ == "__main__":
-    bake_static_html("rfvsdm.md")
-    finalize_blog_style("rfvsdm.md")
+    md_file_name = sys.argv[1]
+    bake_static_html(md_file_name)
+    finalize_blog_style(md_file_name)
