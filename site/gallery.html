@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo gallery — Jiachen Lei</title>
+  <meta name="description" content="Research and travel photographs from Jiachen Lei.">
+  <!--
+    Install this file at site/gallery.html in jiachenlei/jiachenlei.github.io.
+    Upload images under site/photos/. Each subfolder automatically becomes an album.
+    For example: site/photos/ICCV 2023/Paris.jpg. Nested folders are supported.
+    To choose different folders, edit PHOTO_FOLDERS in the script below.
+    The public GitHub API supplies the file list. No token or build changes are needed.
+  -->
+  <style>
+    :root{color-scheme:light;--ink:#18212d;--muted:#526174;--blue:#294cbb;--line:#dce1e8;--paper:#f6f8fb;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;background:white;color:var(--ink);font:1rem/1.55 var(--sans)}
+    button,select{font:inherit}
+    button,select,a{touch-action:manipulation}
+    a{color:var(--blue);text-underline-offset:.18em}
+    a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #7895ed;outline-offset:4px}
+    [hidden]{display:none!important}
+    .wrap{width:min(74rem,calc(100% - 3rem));margin:auto}
+    header{border-bottom:1px solid var(--line)}
+    .header-inner,.brand,nav,.toolbar,.album-heading,.viewer-head,.viewer-foot{display:flex;align-items:center}
+    .header-inner{justify-content:space-between;gap:1rem;min-height:4.5rem}
+    .brand{gap:.65rem;font-weight:650;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
+    .mark{display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:.3rem;background:#2343a3;color:white;font:1.4rem var(--serif);letter-spacing:-.08em}
+    nav{gap:clamp(.8rem,3vw,2.1rem)}
+    nav a{color:var(--muted);text-decoration:none;font-size:.9rem}
+    nav a:hover,.brand:hover{color:var(--blue)}
+    main{min-height:70vh;padding:clamp(3rem,6vw,6rem) 0}
+    h1,h2{margin:0;font-family:var(--serif);font-weight:400;letter-spacing:-.045em;line-height:1.12}
+    h1{font-size:clamp(3.2rem,7vw,5.6rem);margin-bottom:1.3rem}
+    h1 span{color:var(--blue)}
+    h2{font-size:clamp(1.65rem,3vw,2.35rem)}
+    .toolbar{gap:1rem;justify-content:space-between;flex-wrap:wrap;border-block:1px solid var(--line);padding:.85rem 0}
+    .toolbar p,.album-heading span,.caption,.notice{color:var(--muted)}
+    .toolbar p,.notice{margin:0}
+    .controls{display:inline-flex;align-items:center;gap:.65rem;color:var(--muted)}
+    select,button.control,.control-link{padding:.42rem .75rem;border:1px solid #c8d1df;border-radius:.3rem;background:white;color:var(--ink);font-size:.9rem}
+    button.control,.control-link,select{cursor:pointer}
+    .control-link{color:var(--blue);text-decoration:none}
+    .notice{padding:.8rem 0}
+    .album{margin-top:2.6rem}
+    .album-heading{justify-content:space-between;gap:1rem;margin-bottom:1rem}
+    .album-heading span{font-size:.86rem;white-space:nowrap}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.8rem),1fr));gap:1.3rem}
+    figure{margin:0;min-width:0}
+    .thumb{display:block;width:100%;padding:0;border:0;border-radius:.35rem;overflow:hidden;background:#edf1f5;cursor:zoom-in}
+    .thumb img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;color:var(--muted);font:1rem var(--sans)}
+    .missing-photo{display:grid;place-items:center;aspect-ratio:4/3;color:var(--muted)}
+    .caption{margin-top:.4rem;font-size:.88rem;overflow-wrap:anywhere}
+    footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;padding:1.4rem 0}
+    dialog{padding:0;width:min(68rem,calc(100vw - 2rem));max-height:95vh;max-height:95dvh;border:0;border-radius:.45rem;color:var(--ink);box-shadow:0 12px 70px #0003}
+    dialog::backdrop{background:#101824cf}
+    .viewer-head,.viewer-foot{justify-content:space-between;gap:1rem;padding:.75rem 1rem}
+    .viewer-head h2{font:600 1rem/1.35 var(--sans);letter-spacing:0;overflow-wrap:anywhere}
+    .stage{display:grid;place-items:center;background:#141a22;min-height:8rem}
+    .stage img{display:block;width:100%;height:min(67vh,50rem);height:min(67dvh,50rem);object-fit:contain}
+    .stage p{color:white;padding:1rem}
+    .viewer-foot{flex-wrap:wrap}
+    .viewer-foot>span{font-size:.86rem;color:var(--muted)}
+    .paging{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+    .skip{position:absolute;left:-999rem}.skip:focus{left:.5rem;top:.5rem;background:white;padding:.7rem;z-index:2}
+    @media(max-width:600px){.wrap{width:calc(100% - 2.5rem)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}.viewer-head,.viewer-foot{padding:.75rem}.controls{flex-wrap:wrap}.toolbar{align-items:flex-start}}
+    @media(max-width:365px){.brand .brand-name{display:none}.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to gallery</a>
+  <header>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Jiachen Lei, homepage"><span class="mark" aria-hidden="true">JL</span><span class="brand-name">Jiachen Lei</span></a>
+      <nav aria-label="Main navigation"><a href="index.html">Overview</a><a href="publications.html">Publications</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <h1>Photo gallery<span aria-hidden="true">.</span></h1>
+    <div class="toolbar">
+      <p id="status" role="status" aria-live="polite">Loading photographs…</p>
+      <div class="controls">
+        <label id="album-choice" hidden>Album <select id="filter"></select></label>
+        <button type="button" id="retry" class="control" hidden>Try again</button>
+      </div>
+    </div>
+    <noscript><p>Enable JavaScript to browse the photo albums.</p></noscript>
+    <p id="notice" class="notice" hidden></p>
+    <div id="albums"></div>
+  </main>
+  <footer><div class="wrap">Jiachen Lei</div></footer>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-head"><h2 id="viewer-title"></h2><button class="control" type="button" id="close" autofocus>Close</button></div>
+    <div class="stage" id="stage"></div>
+    <div class="viewer-foot">
+      <span id="position" aria-live="polite"></span>
+      <div class="paging">
+        <button class="control" id="previous" type="button">Previous</button>
+        <button class="control" id="next" type="button">Next</button>
+        <a class="control-link" id="original" target="_blank" rel="noopener">Open original</a>
+      </div>
+    </div>
+  </dialog>
+  <script>
+    "use strict";
+
+    // Paths are relative to the repository root. Add or remove folders here.
+    const PHOTO_FOLDERS = ["site/photos"];
+    const REPOSITORY = "jiachenlei/jiachenlei.github.io";
+    const BRANCH = "master";
+
+    const roots = [...new Set(PHOTO_FOLDERS.map(p => p.replace(/^\/+|\/+$/g, "")).filter(Boolean))];
+    const imageFile = /\.(avif|gif|jpe?g|jfif|png|webp)$/i;
+    const compare = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" }).compare;
+    const cacheKey = ["photo-gallery-v1", REPOSITORY, BRANCH, ...roots].join("|");
+    const $ = id => document.getElementById(id);
+    const albumsNode = $("albums");
+    const filter = $("filter");
+    const viewer = $("viewer");
+    let groups = new Map();
+    let activeAlbum = "";
+    let activeIndex = 0;
+
+    function element(tag, className, text) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text !== undefined) el.textContent = text;
+      return el;
+    }
+    function plural(n, noun) { return n + " " + noun + (n === 1 ? "" : "s"); }
+    function encodePath(path) { return path.split("/").map(encodeURIComponent).join("/"); }
+    function ownerRoot(path) {
+      return roots.find(root => path.startsWith(root + "/"));
+    }
+    function pickImages(entries) {
+      return entries.filter(e => e.type === "blob" && imageFile.test(e.path) &&
+        ownerRoot(e.path) && !e.path.split("/").some(part => part.startsWith(".")))
+        .map(e => ({ path: e.path, sha: e.sha }));
+    }
+
+    async function tree(ref, recursive = false) {
+      const url = "https://api.github.com/repos/" + REPOSITORY + "/git/trees/" +
+        encodeURIComponent(ref) + (recursive ? "?recursive=1" : "");
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 18000);
+      try {
+        const res = await fetch(url, { signal: controller.signal, credentials: "omit" });
+        if (!res.ok) {
+          if (res.status === 429 || res.headers.get("x-ratelimit-remaining") === "0") {
+            throw new Error("GitHub’s request limit has been reached. Please try again later.");
+          }
+          throw new Error("The photo list could not be loaded from GitHub.");
+        }
+        const result = await res.json();
+        if (!Array.isArray(result.tree)) throw new Error("GitHub returned an unreadable photo list.");
+        return result;
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
+    async function discover() {
+      const listing = await tree(BRANCH, true);
+      if (!listing.truncated) return pickImages(listing.tree);
+
+      // For large repositories, walk only branches leading to configured albums.
+      const pending = [{ ref: listing.sha, path: "" }];
+      const images = [];
+      while (pending.length) {
+        const dir = pending.pop();
+        const part = await tree(dir.ref);
+        if (part.truncated) throw new Error("GitHub could not return the entire folder listing.");
+        for (const entry of part.tree) {
+          if (entry.path.startsWith(".")) continue;
+          const path = dir.path ? dir.path + "/" + entry.path : entry.path;
+          if (entry.type === "tree" && roots.some(root =>
+              path === root || path.startsWith(root + "/") || root.startsWith(path + "/"))) {
+            pending.push({ ref: entry.sha, path });
+          } else if (entry.type === "blob" && ownerRoot(path) && imageFile.test(path)) {
+            images.push({ path, sha: entry.sha });
+          }
+        }
+      }
+      return images;
+    }
+
+    function getUrls(photo) {
+      const raw = "https://raw.githubusercontent.com/" + REPOSITORY + "/" +
+        encodePath(BRANCH) + "/" + encodePath(photo.path) + "?v=" + encodeURIComponent(photo.sha);
+      // site/ is deployed at the Pages root. The existing build also copies static/.
+      const published = photo.path.startsWith("site/") ? photo.path.slice(5) :
+        photo.path.startsWith("static/") ? photo.path : null;
+      if (published && location.hostname === "jiachenlei.github.io") {
+        const local = new URL("./" + encodePath(published), location.href);
+        local.search = "?v=" + encodeURIComponent(photo.sha);
+        return [local.href, raw];
+      }
+      return [raw];
+    }
+
+    function albumTitle(folder) {
+      const root = roots.find(r => folder === r || folder.startsWith(r + "/"));
+      const relative = folder.slice(root.length + 1);
+      const label = roots.length > 1 || !relative ? folder.split("/").slice(root.split("/").length - 1).join("/") : relative;
+      return label.split("/").map(part => part.replace(/[_-]+/g, " ")).join(" / ");
+    }
+    function photoTitle(photo, index) {
+      const filename = photo.path.split("/").pop().replace(/\.[^.]+$/, "");
+      const cameraName = /^(?:(?:img|dscf?|pxl|dji)[-_ ]?\d|[a-f\d-]{20,}$|\d{7,}$)/i.test(filename);
+      if (cameraName || (filename.length > 42 && !filename.includes(" "))) return "Photograph " + (index + 1);
+      return filename.replace(/[_-]+/g, " ").trim() || "Photograph " + (index + 1);
+    }
+
+    function picture(photo, label, fullSize) {
+      const image = new Image();
+      image.alt = label;
+      image.decoding = "async";
+      if (!fullSize) image.loading = "lazy";
+      const urls = getUrls(photo);
+      let next = 1;
+      image.onerror = () => {
+        if (next < urls.length) { image.src = urls[next++]; return; }
+        image.replaceWith(element(fullSize ? "p" : "span", "missing-photo", "Photo unavailable"));
+      };
+      image.src = urls[0];
+      return image;
+    }
+
+    function showPhoto(folder, index) {
+      const photos = groups.get(folder);
+      activeAlbum = folder;
+      activeIndex = (index + photos.length) % photos.length;
+      const photo = photos[activeIndex];
+      const label = photoTitle(photo, activeIndex);
+      $("viewer-title").textContent = label;
+      $("position").textContent = albumTitle(folder) + " · " + (activeIndex + 1) + " of " + photos.length;
+      $("stage").replaceChildren(picture(photo, label, true));
+      $("original").href = getUrls(photo).slice(-1)[0];
+      $("previous").hidden = $("next").hidden = photos.length < 2;
+      if (!viewer.open) viewer.showModal();
+    }
+
+    function applyFilter() {
+      for (const section of albumsNode.children) {
+        section.hidden = Boolean(filter.value && section.dataset.folder !== filter.value);
+      }
+    }
+    function render(photos) {
+      groups = new Map();
+      const sorted = photos.slice().sort((a, b) => compare(a.path, b.path));
+      for (const photo of sorted) {
+        const folder = photo.path.slice(0, photo.path.lastIndexOf("/"));
+        if (!groups.has(folder)) groups.set(folder, []);
+        groups.get(folder).push(photo);
+      }
+      const selected = filter.value;
+      filter.replaceChildren(new Option("All albums", ""));
+      const content = document.createDocumentFragment();
+      for (const [folder, files] of groups) {
+        const name = albumTitle(folder);
+        filter.add(new Option(name, folder));
+        const section = element("section", "album");
+        section.dataset.folder = folder;
+        const heading = element("div", "album-heading");
+        heading.append(element("h2", "", name), element("span", "", plural(files.length, "photo")));
+        const grid = element("div", "grid");
+        for (const [index, photo] of files.entries()) {
+          const title = photoTitle(photo, index);
+          const fig = element("figure");
+          const thumb = element("button", "thumb");
+          thumb.type = "button";
+          thumb.setAttribute("aria-label", "View " + title + " in " + name);
+          thumb.append(picture(photo, title, false));
+          thumb.addEventListener("click", () => showPhoto(folder, index));
+          fig.append(thumb, element("figcaption", "caption", title));
+          grid.append(fig);
+        }
+        section.append(heading, grid);
+        content.append(section);
+      }
+      albumsNode.replaceChildren(content);
+      if (groups.has(selected)) filter.value = selected;
+      $("album-choice").hidden = groups.size < 2;
+      $("status").textContent = photos.length ? plural(photos.length, "photograph") + " · " +
+        plural(groups.size, "album") : "No albums have been published yet.";
+      applyFilter();
+    }
+
+    function cachedListing() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(cacheKey));
+        if (saved && Number.isFinite(saved.time) && Array.isArray(saved.photos) &&
+            saved.photos.every(p => p && typeof p.path === "string" && typeof p.sha === "string" && ownerRoot(p.path))) return saved;
+      } catch { /* A gallery also works with browser storage disabled. */ }
+      return null;
+    }
+    async function load(force = false) {
+      $("retry").hidden = $("notice").hidden = true;
+      const cached = cachedListing();
+      if (!force && cached && Date.now() - cached.time < 120000) { render(cached.photos); return; }
+      try {
+        const photos = await discover();
+        render(photos);
+        try { localStorage.setItem(cacheKey, JSON.stringify({ time: Date.now(), photos })); } catch {}
+      } catch (error) {
+        if (cached) render(cached.photos);
+        else $("status").textContent = "Photographs could not be loaded.";
+        const reason = error.name === "AbortError" || error instanceof TypeError ?
+          "Check your connection and try again." : error.message;
+        $("notice").textContent = (cached ? "Showing the last saved list. " : "") + reason;
+        $("notice").hidden = $("retry").hidden = false;
+      }
+    }
+
+    filter.addEventListener("change", applyFilter);
+    $("retry").addEventListener("click", () => load(true));
+    $("close").addEventListener("click", () => viewer.close());
+    $("previous").addEventListener("click", () => showPhoto(activeAlbum, activeIndex - 1));
+    $("next").addEventListener("click", () => showPhoto(activeAlbum, activeIndex + 1));
+    viewer.addEventListener("keydown", event => {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        showPhoto(activeAlbum, activeIndex + (event.key === "ArrowLeft" ? -1 : 1));
+      }
+    });
+    viewer.addEventListener("close", () => $("stage").replaceChildren());
+    load();
+  </script>
+</body>
+</html>
