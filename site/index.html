@@ -1,0 +1,607 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fafbfc"><meta name="description" content="Jiachen Lei, Research Engineer at AMAP, Alibaba. Publications and research on pixel-space diffusion, video generation, and interactive world models."><title>Jiachen Lei — Research</title><link rel="icon" type="image/svg+xml" href="assets/monogram.svg"><link rel="preload" href="assets/newsreader.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="style.css"><script defer src="site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html" aria-label="Jiachen Lei, homepage"><span class="monogram" aria-hidden="true">JL</span><span>Jiachen Lei</span></a><button class="menu-toggle" aria-controls="navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg><span>Menu</span></button><nav id="navigation" aria-label="Main navigation"><a href="index.html" aria-current="page">Overview</a><a href="publications.html">Publications</a></nav></div></header>
+<main id="main"><section class="hero" aria-labelledby="profile-name"><div class="wrap hero-inner">
+<div class="intro"><p class="eyebrow"><span class="rule"></span>Research profile</p><h1 id="profile-name">Jiachen Lei<span class="blue">.</span></h1>
+<p class="role">Research Engineer <span class="middot">·</span> <span>AMAP, Alibaba</span></p>
+<p class="lede">I build generative models for images and video. My research explores pixel-space diffusion and how world models can generate environments that respond to our actions.</p>
+<div class="social"><a href="https://scholar.google.com/citations?user=IPA0DP4AAAAJ"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Z"/><path d="M6 11v5c3.5 3 8.5 3 12 0v-5M22 9v6"/></svg>Google Scholar</a><a href="https://github.com/jiachenlei"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.09.67-3.74-1.31-3.74-1.31-.51-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.67.08-.67 1.11.08 1.7 1.14 1.7 1.14.99 1.69 2.59 1.2 3.22.92.1-.72.39-1.2.71-1.48-2.46-.28-5.05-1.24-5.05-5.49 0-1.21.43-2.2 1.14-2.97-.12-.28-.5-1.41.1-2.94 0 0 .94-.3 3.05 1.14a10.61 10.61 0 0 1 5.55 0c2.12-1.44 3.06-1.14 3.06-1.14.6 1.53.22 2.66.1 2.94.71.77 1.14 1.76 1.14 2.97 0 4.26-2.59 5.2-5.07 5.48.4.35.75 1.02.75 2.06v3.05c0 .3.2.65.76.54A11.1 11.1 0 0 0 12 .9Z"/></svg>GitHub</a><a href="mailto:jiachenleiii@gmail.com"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>Email</a></div></div>
+<div class="portrait-field"><div class="portrait-frame"><img src="assets/jiachen-lei.webp" alt="Jiachen Lei beside a lake" width="1120" height="1120" fetchpriority="high"><i aria-hidden="true" class="cross tl"></i><i aria-hidden="true" class="cross br"></i></div></div>
+</div></section>
+<section class="papers-section" aria-labelledby="selected"><div class="wrap"><div class="section-head"><h2 id="selected">Selected publications</h2><a class="all-link" href="publications.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h3v16H3zM9 4h3v16H9zM14 5l3-1 4 15-3 1Z"/></svg>All publications</a></div>
+<div class="cards"><article class="card"><div class="cover"><img src="assets/pit.webp" alt="" width="960" height="450"><span class="cover-tag">PiT</span><span class="plotmark" aria-hidden="true"></span></div><div class="card-copy"><p class="paper-meta"><span>arXiv</span><i></i>2026</p><h3><a href="https://arxiv.org/abs/2611.32151">Let the Pixels Through: Rethinking Long Skip Connections for Scalable Pixel Diffusion</a></h3><p class="authors"><strong>Jiachen Lei</strong>, Jiahong Wu, Xiangxiang Chu</p><div class="resources"><a href="https://arxiv.org/abs/2611.32151" aria-label="Paper for PiT"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v6h5M8 13h8M8 16h6"/></svg>Paper</a><a href="https://github.com/AMAP-ML/PiT" aria-label="Code for PiT"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-13-3 16"/></svg>Code</a></div></div></article><article class="card"><div class="cover"><img src="assets/world.webp" alt="" width="960" height="450"><span class="cover-tag">DreamX-World</span><span class="plotmark" aria-hidden="true"></span></div><div class="card-copy"><p class="paper-meta"><span>Technical Report</span><i></i>2026</p><h3><a href="https://arxiv.org/abs/2606.16993">DreamX-World 1.0: A General-Purpose Interactive World Model</a></h3><p class="authors">DreamX Team</p><div class="resources"><a href="https://arxiv.org/abs/2606.16993" aria-label="Paper for DreamX-World"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v6h5M8 13h8M8 16h6"/></svg>Paper</a><a href="https://github.com/AMAP-ML/DreamX-World" aria-label="Code for DreamX-World"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-13-3 16"/></svg>Code</a><a href="https://www.dreamx-world.com/" aria-label="Project for DreamX-World"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>Project</a></div></div></article><article class="card"><div class="cover"><img src="assets/epg.webp" alt="" width="960" height="450"><span class="cover-tag">EPG</span><span class="plotmark" aria-hidden="true"></span></div><div class="card-copy"><p class="paper-meta"><span>ICLR</span><i></i>2026</p><h3><a href="https://arxiv.org/abs/2510.12586">There is No VAE: End-to-End Pixel-Space Generative Modeling via Self-Supervised Pre-training</a></h3><p class="authors"><strong>Jiachen Lei</strong>, Keli Liu, Julius Berner, Haiming Yu, Hongkai Zheng, Jiahong Wu, Xiangxiang Chu</p><div class="resources"><a href="https://arxiv.org/abs/2510.12586" aria-label="Paper for EPG"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v6h5M8 13h8M8 16h6"/></svg>Paper</a><a href="https://github.com/AMAP-ML/EPG" aria-label="Code for EPG"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-13-3 16"/></svg>Code</a><a href="https://amap-ml.github.io/EPG/" aria-label="Project for EPG"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>Project</a></div></div></article></div></div></section>
+<section class="background wrap" id="background" aria-labelledby="bg-title"><div class="background-copy"><h2 id="bg-title">Background</h2><p>I earned my M.S. at Zhejiang University’s <a href="https://icsr.zju.edu.cn/en/">Cyberspace Security Lab</a>, advised by <a href="https://scholar.google.com/citations?user=dO2kc6kAAAAJ">Zhongjie Ba</a>.</p><p>During my internships, I worked with <a href="https://www.shuangma.me/">Shuang Ma</a> at Microsoft Research and with Anima Anandkumar, <a href="https://jberner.info/">Julius Berner</a>, and <a href="https://xiaocw11.github.io/">Chaowei Xiao</a> in <a href="https://tensorlab.cms.caltech.edu/">Anandkumar’s group</a> at Caltech.</p>
+<h3>Education</h3><ul class="timeline"><li><span>2020–2023</span>Zhejiang University</li><li><span>2016–2020</span>Shanghai University of Electric Power</li></ul></div>
+<aside class="updates"><h2>Research news</h2><ul class="news">
+<li><time datetime="2026-11">Nov 2026</time><p>Our <a href="https://arxiv.org/abs/2611.32151">PiT preprint</a> is available on arXiv.</p></li>
+<li><time datetime="2026-04">Apr 2026</time><p>We released <a href="https://github.com/AMAP-ML/DreamX-World">DreamX-World</a>, an interactive world model.</p></li>
+<li><time datetime="2026-01">Jan 2026</time><p><a href="https://amap-ml.github.io/EPG/">There is No VAE</a> was accepted to ICLR 2026.</p></li></ul></aside></section>
+
+<section id="notes" class="notes" aria-labelledby="notes-title">
+  <div class="wrap">
+    <h2 id="notes-title">Research notes</h2>
+    <article class="long-note">
+      <div class="note-intro">
+        <time datetime="2026-11-27">27 Nov 2026</time>
+        <h3>Inference latency of H3 Ref2VA on PPU</h3>
+        <p>Two nodes with the same accelerator gave very different timings for the same attention call. On the deployment node, switching the attention backend cut a 50-step video generation run from 607 seconds to 186. On the second node, the two backends were within 2.4 milliseconds per call.</p>
+      </div>
+      <details class="full-note"><summary>Full analysis and benchmark tables</summary><div class="report-body">
+
+<p><strong>Date:</strong> November 27, 2026 | <strong>Model:</strong> Vanilla MiniMax H3 Ref2VA | <strong>Hardware:</strong> PPU-ZW810E (96 GiB) | <strong>Precision:</strong> BF16 Forward</p>
+<p>In this post, we investigate the inference bottlenecks of <strong>MiniMax H3 Ref2VA</strong> on <strong>PPU-ZW810E</strong> accelerators, tracing performance disparities from low-level hardware ISA and Triton kernel scheduling up to end-to-end 50-step video generation. While high-level PyTorch execution remains consistent across machines, subtle differences in external FlashAttention-2 (FA2) builds, register pressure, and memory access patterns introduce up to a <strong>5.10×</strong> latency gap in long-sequence attention—which directly translates into a <strong>3.27×</strong> end-to-end speedup once resolved.</p>
+<hr/>
+<h4>Executive Summary &amp; Key Takeaways</h4>
+<p>Before diving into the kernel disassemblies and profiling traces, the table below summarizes our core findings and their practical implications for deployment and kernel engineering:</p>
+<div aria-label="Data table, Key Finding, Practical Takeaway for Future Work" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Key Finding</th>
+<th scope="col" style="text-align: left;">Practical Takeaway for Future Work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. Environment-Specific FA2 Discrepancies:</strong> Identical H3 long-sequence attention exhibits stark backend gaps across two ZW810E nodes. On the original deployment node, external FA2 vs. PyTorch Flash SDPA measures <strong>209.694 ms vs. 41.151 ms</strong>, whereas on the Nebula Notebook node it measures <strong>43.342 ms vs. 41.010 ms</strong>.</td>
+<td style="text-align: left;">PyTorch Flash latency is nearly identical across machines; the variance stems entirely from the external FA2 build. Always benchmark backends using exact target shapes on the target container image and inspect the loaded device binary.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. Conditional Gains from Direct <code>[D, N]</code> Key Addressing:</strong> Addressing <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math> directly as <code>[D, N]</code> in Triton yields massive gains under high register pressure—dropping latency from <strong>232.95 ms to 103.23 ms</strong> at 4 warps—but converges with standard <code>[N, D]</code> + <code>tl.trans</code> at <strong>~60.27 ms</strong> under 8 warps and 2 stages.</td>
+<td style="text-align: left;">Evaluate <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math> memory layouts jointly with warp count, pipeline stages, and register pressure. Isolate a single variable per ablation round.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. Remaining Triton-to-Torch Gap:</strong> Our fastest custom Triton kernel reaches <strong>57.11 ms</strong> against <strong>41.13 ms</strong> for Torch Flash in the same run, leaving a <strong>15.99 ms</strong> (28.0%) gap.</td>
+<td style="text-align: left;">Audit shared-memory-to-MMA operand loading paths first while maintaining FP32 numerical checks. Static instruction counts alone cannot attribute cycle-level stalls.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. End-to-End Video Generation Speedup:</strong> On an 8-GPU node (50 steps), swapping only the DiT attention backend reduces warm-up-excluded denoise-to-MP4 latency from <strong>606.962 s to 185.796 s</strong> (<strong>3.27×</strong> speedup).</td>
+<td style="text-align: left;">Prioritize the empirically faster Torch Flash backend on the deployment node. On the Notebook node, where single-call attention differs by only 2.332 ms, full-video gains should be measured independently.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>5. Compilation, Parallelism &amp; Caching Trade-offs:</strong> Per-block <code>torch.compile</code> on external FA2 saves only <strong>0.67%</strong>. Increasing Tensor Parallelism (TP) substantially reduces peak VRAM, yet <strong>TP=1, CP=8</strong> achieves the lowest end-to-end request latency among tested topologies.</td>
+<td style="text-align: left;">Favor <strong>TP=1, CP=8</strong> when optimizing for latency on current hardware, trading off higher TP only when memory-bound. Isolate AdaLN caching in single-variable ablations.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>6. Non-Transferable Backend Rankings Across Shapes:</strong> Across 162 dense shapes, Torch Flash wins 100% of cases on the deployment node, whereas external FA2 wins 99 of 162 shapes on the Notebook node.</td>
+<td style="text-align: left;">Re-sweep shape matrices whenever migrating images or hardware, recording absolute latencies for both backends rather than relying solely on relative speedups.</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h4>1. Same 4 Warps, Different Machine Code: Cross-Node FA2 Latency Divergence</h4>
+<h5>Same-Shape Reproduction Across Two PPU Nodes</h5>
+<p>To isolate kernel-level behavior, we benchmarked a single-GPU attention forward pass matching H3's exact per-rank tensor geometry under <code>TP=1, Ulysses CP=8</code>: input shape <code>[B, L, H, D] = [1, 33304, 7, 128]</code>, BF16, non-causal, <code>dropout=0</code>, preserving H3's interleaved QKV strides <code>(89628672, 2688, 384, 1)</code>. Both nodes are equipped with <strong>96 GiB PPU-ZW810E</strong> GPUs running <strong>PyTorch 2.8.0</strong>. Each backend was warmed up for 3 iterations, followed by 7 interleaved device-event measurements (reporting the median). PyTorch was forced onto <code>SDPBackend.FLASH_ATTENTION</code>. <em>(Note: Custom Triton kernels in Sections 2 and 3 use a separate baseline run).</em></p>
+<div aria-label="Data table, Environment, External FA2 Build" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Environment</th>
+<th scope="col" style="text-align: left;">External FA2 Build</th>
+<th scope="col" style="text-align: right;">External FA2 (ms)</th>
+<th scope="col" style="text-align: right;">Torch Flash (ms)</th>
+<th scope="col" style="text-align: right;">FA2 / Torch</th>
+<th scope="col" style="text-align: right;">Per-Call Delta (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Original H3 Deployment Node</strong></td>
+<td style="text-align: left;"><code>2.7.4.post1</code></td>
+<td style="text-align: right;">209.694</td>
+<td style="text-align: right;">41.151</td>
+<td style="text-align: right;">5.10×</td>
+<td style="text-align: right;">+168.543</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Nebula Notebook Node</strong></td>
+<td style="text-align: left;"><code>2.7.2</code></td>
+<td style="text-align: right;">43.342</td>
+<td style="text-align: right;">41.010</td>
+<td style="text-align: right;">1.06×</td>
+<td style="text-align: right;">+2.332</td>
+</tr>
+</tbody>
+</table></div>
+<p>While PyTorch Flash differs by just <strong>0.141 ms</strong> between the two machines, external FA2 exhibits a <strong>4.84×</strong> latency discrepancy. On the Notebook node, FA2 is only 5.7% slower than Torch Flash, with an output relative RMS difference of <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>9.7</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\approx 9.7 \times 10^{-5}</annotation></semantics></math>. Independent profiler traces confirm that both environments launch a <code>128×64</code> tile with <strong>4 warps</strong> as their primary kernel.</p>
+<blockquote>
+<p><strong>Key Observation on Binary Codegen:</strong> Inspecting the loaded <code>flash_attn_2_cuda</code> extension via profiler signatures reveals that the Notebook node's binary (across both <code>ppu001</code> and <code>ppu0015</code> targets) emits <strong><code>16×16×16</code> FP32-accumulate MMA</strong> instructions paired with <strong><code>tsm.ld.swzl</code></strong> swizzled shared-memory loads, with zero <code>v.shuffle.idx.b32</code> or <code>v.mov.w.msk</code> instructions. Conversely, the deployment node's FA2 binary relies on <strong><code>8×16×16</code> MMA</strong> and executes heavy register shuffling inside the main <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi mathvariant="normal">/</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">K/V</annotation></semantics></math> loop. Disentangling the exact contributions of upstream FA2 versions, PPU vendor patches, and compiler toolchains will require controlled package swaps within a single environment.</p>
+</blockquote>
+<h5>Dissecting the 5.10× Slowdown on the Deployment Node</h5>
+<p>In production traces (<code>B=1, Q=K=33304, H=7, D=128</code>), both external FA2 and PyTorch Flash launch identical grids of <code>[261, 1, 7]</code> with 128 threads/block (4 warps), <code>128×64</code> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mi mathvariant="normal">/</mi><mi>K</mi></mrow><annotation encoding="application/x-tex">Q/K</annotation></semantics></math> tiles, 254 registers/thread, 64 KiB shared memory, and an estimated <strong>25% occupancy</strong>. Yet their disassembled inner loops look fundamentally different:</p>
+<div aria-label="Data table, Loaded PPU Binary Metric (MainK/VK/VLoop), External FA2 (2.7.4.post1)" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Loaded PPU Binary Metric (Main <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi mathvariant="normal">/</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">K/V</annotation></semantics></math> Loop)</th>
+<th scope="col" style="text-align: right;">External FA2 (<code>2.7.4.post1</code>)</th>
+<th scope="col" style="text-align: right;">PyTorch Flash SDPA (<code>2.8.0</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Primary BF16-input, FP32-accumulate MMA shape</td>
+<td style="text-align: right;"><code>8×16×16</code></td>
+<td style="text-align: right;"><code>16×16×16</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Static MMA instruction count</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">128</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cross-thread <code>v.shuffle.idx.b32</code> / masked <code>v.mov.w.msk</code></td>
+<td style="text-align: right;">640 / 960</td>
+<td style="text-align: right;">0 / 0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Identifiable swizzled shared-memory loads (<code>tsm.ld.swzl</code>)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr>
+<td style="text-align: left;">Static <code>exp2.f32</code> instruction count</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">68</td>
+</tr>
+<tr>
+<td style="text-align: left;">Total static instruction slots in loop region</td>
+<td style="text-align: right;">3,776</td>
+<td style="text-align: right;">970</td>
+</tr>
+<tr>
+<td style="text-align: left;">Compiler-reported per-thread local storage (spill)</td>
+<td style="text-align: right;">284 B</td>
+<td style="text-align: right;">28 B</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the external FA2 intermediate representation (IR), every MMA operation is bracketed by explicit accumulator layout conversions (CUDA layout <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> PPU layout <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> matrix fragment transpose <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> CUDA layout). By contrast, PyTorch Flash leverages swizzled shared-memory reads and <code>16×16×16</code> MMAs that double the output elements computed per instruction. Because these layout conversions sit inside the inner <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi mathvariant="normal">/</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">K/V</annotation></semantics></math> loop, their overhead scales linearly with sequence length. <em>(Caveat: Static disassembly counts include predicated/conditional paths and cannot be directly converted into dynamic cycle counts or memory bandwidth).</em></p>
+<h5>Scaling <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi mathvariant="normal">/</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">K/V</annotation></semantics></math> Sequence Length to Verify Loop Overhead</h5>
+<p>To verify that the bottleneck scales with <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi mathvariant="normal">/</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">K/V</annotation></semantics></math> iteration count, we held <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mn>33304</mn><mo separator="true">,</mo><mi>H</mi><mo>=</mo><mn>7</mn><mo separator="true">,</mo><mi>D</mi><mo>=</mo><mn>128</mn></mrow><annotation encoding="application/x-tex">Q = 33304, H = 7, D = 128</annotation></semantics></math> and tensor strides fixed while sweeping <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi mathvariant="normal">/</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">K/V</annotation></semantics></math> token length (3 warm-up runs, 7 interleaved median-timed runs):</p>
+<div aria-label="Data table, K/VK/VTokens, External FA2 (ms)" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col" style="text-align: right;"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi mathvariant="normal">/</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">K/V</annotation></semantics></math> Tokens</th>
+<th scope="col" style="text-align: right;">External FA2 (ms)</th>
+<th scope="col" style="text-align: right;">Torch Flash (ms)</th>
+<th scope="col" style="text-align: right;">FA2 / Torch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">536</td>
+<td style="text-align: right;">3.567</td>
+<td style="text-align: right;">0.858</td>
+<td style="text-align: right;">4.16×</td>
+</tr>
+<tr>
+<td style="text-align: right;">2,072</td>
+<td style="text-align: right;">13.229</td>
+<td style="text-align: right;">2.772</td>
+<td style="text-align: right;">4.77×</td>
+</tr>
+<tr>
+<td style="text-align: right;">8,216</td>
+<td style="text-align: right;">51.927</td>
+<td style="text-align: right;">10.378</td>
+<td style="text-align: right;">5.00×</td>
+</tr>
+<tr>
+<td style="text-align: right;">16,664</td>
+<td style="text-align: right;">105.035</td>
+<td style="text-align: right;">20.737</td>
+<td style="text-align: right;">5.07×</td>
+</tr>
+<tr>
+<td style="text-align: right;">33,304</td>
+<td style="text-align: right;">209.694</td>
+<td style="text-align: right;">41.151</td>
+<td style="text-align: right;">5.10×</td>
+</tr>
+</tbody>
+</table></div>
+<p>Adding the final 16,640 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi mathvariant="normal">/</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">K/V</annotation></semantics></math> tokens increases external FA2 latency by <strong>104.66 ms</strong> versus <strong>20.41 ms</strong> for Torch Flash—a <strong>5.13×</strong> marginal cost ratio. Independent checks also show Torch Efficient Attention at <strong>92.952 ms</strong>, and making QKV contiguous (including copy overhead) leaves FA2 virtually unchanged at <strong>210.361 ms</strong>.</p>
+<h5>How Warp Count Is Selected</h5>
+<p>In upstream FA2, <code>num_warps</code> is a compile-time C++ template parameter rather than a Python runtime argument; for <code>D=128</code> without dropout in <code>v2.7.4.post1</code>, the dispatcher defaults to 4 warps (<a href="https://github.com/Dao-AILab/flash-attention/blob/v2.7.4.post1/csrc/flash_attn/src/kernel_traits.h#L44-L69" rel="noopener noreferrer" target="_blank">kernel_traits.h</a>, <a href="https://github.com/Dao-AILab/flash-attention/blob/v2.7.4.post1/csrc/flash_attn/src/flash_fwd_launch_template.h#L212-L235" rel="noopener noreferrer" target="_blank">flash_fwd_launch_template.h</a>). Similarly, PyTorch 2.8 dispatches precompiled kernels statically based on dtype, head dimension, causality, and split-KV heuristics rather than auto-tuning warp counts at runtime (<a href="https://github.com/pytorch/pytorch/blob/v2.8.0/aten/src/ATen/native/transformers/cuda/flash_attn/flash_api.cpp#L248-L259" rel="noopener noreferrer" target="_blank">flash_api.cpp</a>). Always verify actual kernel selection via device traces.</p>
+<hr/>
+<h4>2. Custom Triton Kernels: Key Addressing, Register Pressure &amp; Pipelining</h4>
+<p>To explore whether we could match or surpass PyTorch Flash directly in Triton (<code>triton 3.1.0+ppu1.7.0</code>), we implemented custom forward kernels matching H3's exact shape and strides with pre-allocated outputs, interleaved against Torch Flash. All variants below fix <code>BLOCK_M = 128</code> and <code>BLOCK_N = 64</code>. We compared two <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math>-loading strategies that read the exact same global memory addresses without materializing a transposed <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math> tensor in HBM: loading a logical <code>[N, D]</code> tile followed by <code>tl.trans</code>, versus constructing a logical <code>[D, N]</code> pointer grid directly.</p>
+<div aria-label="Data table, KKAddressing Strategy, Warps" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math> Addressing Strategy</th>
+<th scope="col" style="text-align: right;">Warps</th>
+<th scope="col" style="text-align: right;">Stages</th>
+<th scope="col" style="text-align: left;"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi mathvariant="normal">/</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">K/V</annotation></semantics></math> Bounds Check</th>
+<th scope="col" style="text-align: right;">Local Stack (B)</th>
+<th scope="col" style="text-align: right;">Vector Regs</th>
+<th scope="col" style="text-align: right;">Triton (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>[N, D]</code> + <code>tl.trans</code></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Every block</td>
+<td style="text-align: right;">1,132</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">232.95</td>
+</tr>
+<tr>
+<td style="text-align: left;">Direct <code>[D, N]</code> indexing</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Every block</td>
+<td style="text-align: right;">768</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">103.23</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>[N, D]</code> + <code>tl.trans</code></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Every block</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">238</td>
+<td style="text-align: right;">67.08</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>[N, D]</code> + <code>tl.trans</code></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">Every block</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">248</td>
+<td style="text-align: right;">60.27</td>
+</tr>
+<tr>
+<td style="text-align: left;">Direct <code>[D, N]</code> indexing</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">Every block</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">248</td>
+<td style="text-align: right;">60.27</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>[N, D]</code> + <code>tl.trans</code> (tail-split codebase)</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">Every block</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">248</td>
+<td style="text-align: right;">60.84</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Same tail-split codebase</strong></td>
+<td style="text-align: right;"><strong>8</strong></td>
+<td style="text-align: right;"><strong>2</strong></td>
+<td style="text-align: left;"><strong>Last block only</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;"><strong>250</strong></td>
+<td style="text-align: right;"><strong>57.11</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Isolating <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math> Addressing:</strong> At <code>4 warps, 1 stage</code>, direct <code>[D, N]</code> indexing yields a <strong>2.26×</strong> speedup (232.95 ms <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> 103.23 ms), cutting local stack spill from 1,132 B to 768 B and reducing static <code>vmem.ld.b32/st.b32</code> spill instructions from 135/127 to 61/61. Once register pressure is relieved at <code>8 warps, 2 stages</code>, however, both addressing schemes perform identically (<strong>60.2744 ms vs. 60.2662 ms</strong>).</li>
+<li><strong>Isolating Warps and Pipeline Stages:</strong> Increasing warps from 4 to 8 (at 1 stage) drops latency from <strong>232.95 ms to 67.08 ms</strong>. Distributing the <code>128×128</code> FP32 output accumulator across twice as many threads halves per-thread register occupancy from 128 to 64 elements and eliminates local stack spilling entirely. Increasing stages from 1 to 2 at 8 warps further trims latency to <strong>60.27 ms</strong>, whereas increasing stages to 3 at 4 warps worsens spilling and spikes latency to <strong>369.83 ms</strong>.</li>
+<li><strong>Isolating Tail-Block Predication:</strong> Dividing 33,304 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi mathvariant="normal">/</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">K/V</annotation></semantics></math> tokens by <code>BLOCK_N = 64</code> produces 520 full blocks and a single 24-token remainder block. Stripping out-of-bounds checks and score masking from the 520 full blocks reduces latency from <strong>60.84 ms to 57.11 ms</strong> (<strong>-6.12%</strong>), maintaining a relative RMS error of <strong>0.00233</strong> against an FP32 reference sample.</li>
+</ul>
+<hr/>
+<h4>3. Bridging the Final 15.99 ms Gap: Triton vs. Torch Flash</h4>
+<p>In the same benchmark session, Torch Flash runs in <strong>41.1285 ms</strong> versus <strong>57.1146 ms</strong> for our fastest Triton kernel—a <strong>1.39×</strong> advantage requiring Triton to shed another <strong>28.0%</strong> of its runtime to reach parity. At this point, Triton already emits <code>16×16×16</code> BF16 MMAs, incurs zero local stack spilling, and avoids the cross-thread shuffles seen in external FA2. Explaining the remaining <strong>15.99 ms</strong> requires looking deeper into shared memory layouts:</p>
+<div aria-label="Data table, Open Question, Discriminating Experiment" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Open Question</th>
+<th scope="col" style="text-align: left;">Discriminating Experiment</th>
+<th scope="col" style="text-align: left;">Evaluation Criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Do <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math> and <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math> enter MMA in optimal layouts?</strong></td>
+<td style="text-align: left;">Fix <code>128×64 / 8 warps / 2 stages / tail-split</code>, and separately perturb shared-memory loads and register layouts for <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>→</mo><mi>Q</mi><msup><mi>K</mi><mi mathvariant="normal">⊤</mi></msup></mrow><annotation encoding="application/x-tex">K \rightarrow QK^\top</annotation></semantics></math> and <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>→</mo><mi>P</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">V \rightarrow PV</annotation></semantics></math> (one change at a time).</td>
+<td style="text-align: left;">Torch Flash exhibits <strong>80</strong> swizzled shared-memory loads in its inner loop versus <strong>0</strong> in our fastest Triton binary. Compare inner-loop ISA, latency, and FP32 error before and after layout changes.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Do block pointers (<code>tl.make_block_ptr</code>) help directly?</strong></td>
+<td style="text-align: left;">Compare against existing runs under identical tile and pipeline settings.</td>
+<td style="text-align: left;">With tail-splitting enabled, standard <code>tl.trans</code> achieves <strong>57.11 ms</strong> vs. <strong>58.24 ms</strong> for transposed block pointers—indicating pointer abstraction alone is insufficient.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Do these optimizations transfer to NVIDIA H20?</strong></td>
+<td style="text-align: left;">Compile both <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math>-addressing variants on H20 with identical dtype, shape, stride, tile, warps, and stages against H20's Torch Flash.</td>
+<td style="text-align: left;">On PPU, the same <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math>-addressing rewrite shifted from a 2.26× gain to ~1.00× depending on warp count; transferability cannot be assumed without measurement.</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(Note: Because static counts of 80 vs. 0 swizzled loads come from distinct compiler pipelines without dynamic bank-conflict or cycle counters, verifying how much of the 15.99 ms stems from shared-memory bank conflicts requires inspecting final machine loads rather than relying on Triton IR layout annotations).</em></p>
+<hr/>
+<h4>4. End-to-End Impact on 50-Step Video Generation</h4>
+<p>To evaluate how kernel-level speedups translate to full-model inference, we benchmarked end-to-end generation on an <strong>8×96 GiB PPU-ZW810E</strong> node (<code>ppu170_py310_cu126_torch280_v1.1</code> image).</p>
+<h5>Experimental Setup</h5>
+<ul>
+<li><strong>Parallelism &amp; Runtime:</strong> <code>TP=1</code>, <code>Ulysses CP=8</code> (<code>ring=1</code>, standard PCCL all-to-all), FSDP disabled, eager execution, identical 50-step offline AdaLN cache.</li>
+<li><strong>Sampling &amp; Resolution:</strong> 50 Euler steps, <code>guidance=1.0</code>, <code>seed=123</code>; single reference image (<code>768×432</code> matched to <code>768×448</code>, without short-side 2048 upscaling); prompt <code>"A red ball slowly rolls across the table, fixed camera."</code>; output <code>1344×768</code>, 107 frames at 24 fps.</li>
+<li><strong>Scope:</strong> Only the DiT transformer attention backend was swapped (conditioning attention remained FA). Each rank warmed up on the first 4 steps of the 50-step schedule before timing one full request from synchronized denoise entry through MP4 encoding completion (excluding model load and text encoding).</li>
+</ul>
+<div aria-label="Data table, DiT Attention / Execution Mode, Denoise (s)" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">DiT Attention / Execution Mode</th>
+<th scope="col" style="text-align: right;">Denoise (s)</th>
+<th scope="col" style="text-align: right;">Decode &amp; MP4 (s)</th>
+<th scope="col" style="text-align: right;">Denoise-to-MP4 (s)</th>
+<th scope="col" style="text-align: right;">Speedup vs. FA2 Eager</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>External FA2 / Eager</strong></td>
+<td style="text-align: right;">603.407</td>
+<td style="text-align: right;">3.551</td>
+<td style="text-align: right;">606.962</td>
+<td style="text-align: right;">1.00×</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>External FA2 / Per-Block Compile</strong></td>
+<td style="text-align: right;">599.548</td>
+<td style="text-align: right;">3.332</td>
+<td style="text-align: right;">602.884</td>
+<td style="text-align: right;">1.007×</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Torch Flash / Eager</strong></td>
+<td style="text-align: right;"><strong>182.212</strong></td>
+<td style="text-align: right;">3.581</td>
+<td style="text-align: right;"><strong>185.796</strong></td>
+<td style="text-align: right;"><strong>3.27×</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>In Rank 0 Step-6 traces, each denoising step invokes primary attention 50 times, with median kernel latency dropping from <strong>209.577 ms to 40.968 ms</strong>. Across 50 steps, the theoretical savings of <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>209.577</mn><mo>−</mo><mn>40.968</mn><mo stretchy="false">)</mo><mo>×</mo><mn>50</mn><mo>×</mo><mn>50</mn><mi mathvariant="normal">/</mi><mn>1000</mn><mo>=</mo><mrow><mn mathvariant="bold">421.52</mn><mtext> s</mtext></mrow></mrow><annotation encoding="application/x-tex">(209.577 - 40.968) \times 50 \times 50 / 1000 = \mathbf{421.52\text{ s}}</annotation></semantics></math> closely matches the measured <strong>421.166 s</strong> reduction. Both outputs pass full audio-video decoding with an inter-backend <strong>SSIM of 0.9501</strong> and <strong>PSNR of 26.77 dB</strong> at the same seed.</p>
+<h5>Per-Step Operator Breakdown (Step 8, 8-Rank Mean)</h5>
+<p>To avoid trace-export artifacts observed in Steps 6–7, we extracted per-operator event means from Step 8 of a dedicated profiling run:</p>
+<div aria-label="Data table, Per-Step Stage, External FA2 Eager" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Per-Step Stage</th>
+<th scope="col" style="text-align: right;">External FA2 Eager</th>
+<th scope="col" style="text-align: right;">External FA2 Per-Block Compile</th>
+<th scope="col" style="text-align: right;">Torch Flash Eager</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Total Step Time</strong></td>
+<td style="text-align: right;">12,071.6 ms</td>
+<td style="text-align: right;">11,995.0 ms</td>
+<td style="text-align: right;"><strong>3,645.1 ms</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Attention</strong></td>
+<td style="text-align: right;">10,465.0 ms (86.69%)</td>
+<td style="text-align: right;">10,466.2 ms (87.26%)</td>
+<td style="text-align: right;"><strong>2,052.1 ms (56.30%)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MLP GEMM</strong></td>
+<td style="text-align: right;">725.7 ms (6.01%)</td>
+<td style="text-align: right;">725.4 ms (6.05%)</td>
+<td style="text-align: right;">725.6 ms (19.91%)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>QKV GEMM</strong></td>
+<td style="text-align: right;">358.8 ms (2.97%)</td>
+<td style="text-align: right;">359.0 ms (2.99%)</td>
+<td style="text-align: right;">358.8 ms (9.84%)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Ulysses All-to-All</strong></td>
+<td style="text-align: right;">162.7 ms (1.35%)</td>
+<td style="text-align: right;">161.1 ms (1.34%)</td>
+<td style="text-align: right;">149.9 ms (4.11%)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Even after a 5× attention speedup, attention still accounts for <strong>56.30%</strong> of total step latency, while MLP and QKV GEMMs together represent <strong>29.75%</strong> (~1,084 ms/step, virtually unchanged across backends). Future SGLang optimization efforts should target both attention and dense GEMM throughput. <em>(Note: Earlier informal observations of ~255.4 s in <code>match</code> mode came from mismatched hardware/timing boundaries and are excluded from direct delta calculations).</em></p>
+<hr/>
+<h4>5. Evaluating Compilation, Parallelism Topology &amp; Caching Separately</h4>
+<ul>
+<li><strong>Per-Block <code>torch.compile</code>:</strong> Compiling all 50 DiT blocks individually via TorchInductor (<code>default</code> mode, keeping VAE decode eager) produces zero graph breaks during the timed window, yet saves only <strong>4.078 s (0.67%)</strong> end-to-end with virtually no impact on attention latency. In a separate cold-start run without warmup, uncached eager ran in <strong>621.175 s</strong> versus <strong>616.635 s</strong> with both compilation and the 50-plan offline AdaLN cache (~1.45 GB) enabled—a coupled comparison that should not be attributed solely to AdaLN caching.</li>
+<li><strong>TP vs. CP Topologies:</strong> Across 8 GPUs (FSDP off, no Megatron-style SP within TP groups, external FA2, no warmup/cache/compile), <code>TP=2, CP=4</code> forms a <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2 \times 4</annotation></semantics></math> logical mesh (four TP groups of size 2; two CP groups of size 4). End-to-end request latencies differ by ~6 s across topologies, whereas peak VRAM scales dramatically:</li>
+</ul>
+<div aria-label="Data table, Topology (TP / CP), Full Request (s)" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Topology (<code>TP / CP</code>)</th>
+<th scope="col" style="text-align: right;">Full Request (s)</th>
+<th scope="col" style="text-align: right;">Denoise Loop (s)</th>
+<th scope="col" style="text-align: right;">Cold Start (s, Separate)</th>
+<th scope="col" style="text-align: right;">Rank 0 Peak Allocated / Reserved (GiB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1 / 8</strong></td>
+<td style="text-align: right;"><strong>629.20</strong></td>
+<td style="text-align: right;"><strong>586</strong></td>
+<td style="text-align: right;">130.67</td>
+<td style="text-align: right;">78.66 / 79.46</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2 / 4</strong></td>
+<td style="text-align: right;">631.30</td>
+<td style="text-align: right;">596</td>
+<td style="text-align: right;">96.60</td>
+<td style="text-align: right;">47.98 / 48.66</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4 / 2</strong></td>
+<td style="text-align: right;">635.29</td>
+<td style="text-align: right;">599</td>
+<td style="text-align: right;"><strong>95.62</strong></td>
+<td style="text-align: right;"><strong>31.77 / 32.02</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>In the <code>TP=2</code> and <code>TP=4</code> runs, TP all-reduce uses PyTorch PCCL while Ulysses IPC either falls back to standard collectives or is explicitly disabled. Standalone micro-probes show that driver-allocated and non-expandable PyTorch allocations succeed on stream <code>write/wait</code>, whereas expandable allocations return <code>error 1</code> on <code>write</code> and IPC sync JIT compilation fails due to a missing <code>sailify</code> dependency—indicating that the full IPC fast path remains unverified.</p>
+<ul>
+<li><strong>Qwen Text Encoding:</strong> Under BF16 (<code>language_layer=50</code>, <code>encoder_parallel=auto</code>, 512 MiB conditioning cache per worker), text encoding takes <strong>1.1734 s</strong> (<code>TP=2</code>) and <strong>1.2610 s</strong> (<code>TP=4</code>) out of &gt;630 s total request time, occurring prior to Section 4's timing window.</li>
+</ul>
+<hr/>
+<h4>6. Shape Sweep Across 162 Dense Configurations: Why Relative Speedups Mislead</h4>
+<p>To map backend behavior beyond H3's exact geometry, we swept <strong>162 dense configurations</strong> (<code>batch=1</code>, BF16, non-causal, interleaved QKV) spanning 9 sequence lengths, 3 head counts (<code>16, 24, 32</code>), and 6 head dimensions (<code>48, 64, 80, 96, 112, 128</code>). Each shape used identical inputs, 3 warm-up runs, and 7 interleaved timed blocks, passing FP32 reference checks on both nodes.</p>
+<h5>Deployment Node Dense Sweep (Torch Flash Wins 162 / 162)</h5>
+<p>On the original deployment node, Torch Flash outperforms external FA2 across every tested shape by <strong>1.23× to 5.15×</strong> (with both extremes occurring at <code>H=16, D=128</code> for <code>L=256</code> and <code>L=33344</code>, respectively):</p>
+<div aria-label="Data table, Sequence Length (LL), H=16, D=48: Torch / FA2 (ms)" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col" style="text-align: right;">Sequence Length (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math>)</th>
+<th scope="col" style="text-align: right;"><code>H=16, D=48</code>: Torch / FA2 (ms)</th>
+<th scope="col" style="text-align: right;"><code>H=32, D=128</code>: Torch / FA2 (ms)</th>
+<th scope="col" style="text-align: right;">Median FA2 / Torch (18 Shapes)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">0.014 / 0.030</td>
+<td style="text-align: right;">0.024 / 0.067</td>
+<td style="text-align: right;">2.11×</td>
+</tr>
+<tr>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">0.022 / 0.058</td>
+<td style="text-align: right;">0.071 / 0.265</td>
+<td style="text-align: right;">3.02×</td>
+</tr>
+<tr>
+<td style="text-align: right;">1,024</td>
+<td style="text-align: right;">0.089 / 0.214</td>
+<td style="text-align: right;">0.234 / 1.056</td>
+<td style="text-align: right;">2.92×</td>
+</tr>
+<tr>
+<td style="text-align: right;">2,048</td>
+<td style="text-align: right;">0.275 / 0.786</td>
+<td style="text-align: right;">0.795 / 3.729</td>
+<td style="text-align: right;">3.13×</td>
+</tr>
+<tr>
+<td style="text-align: right;">4,096</td>
+<td style="text-align: right;">0.935 / 2.776</td>
+<td style="text-align: right;">2.919 / 13.957</td>
+<td style="text-align: right;">3.11×</td>
+</tr>
+<tr>
+<td style="text-align: right;">8,192</td>
+<td style="text-align: right;">3.460 / 10.451</td>
+<td style="text-align: right;">11.292 / 55.840</td>
+<td style="text-align: right;">3.14×</td>
+</tr>
+<tr>
+<td style="text-align: right;">16,384</td>
+<td style="text-align: right;">13.604 / 41.132</td>
+<td style="text-align: right;">44.106 / 221.292</td>
+<td style="text-align: right;">3.13×</td>
+</tr>
+<tr>
+<td style="text-align: right;">32,768</td>
+<td style="text-align: right;">54.228 / 163.187</td>
+<td style="text-align: right;">174.863 / 883.769</td>
+<td style="text-align: right;">3.15×</td>
+</tr>
+<tr>
+<td style="text-align: right;">33,344</td>
+<td style="text-align: right;">56.216 / 168.857</td>
+<td style="text-align: right;">185.820 / 951.494</td>
+<td style="text-align: right;">3.02×</td>
+</tr>
+</tbody>
+</table></div>
+<h5>Notebook Node Dense Sweep (External FA2 Wins 99 / 162)</h5>
+<p>On the Nebula Notebook node, external FA2 wins <strong>99 of 162</strong> shapes, with a median <code>FA2 / Torch</code> latency ratio of <strong>0.974</strong> (range <code>0.838–2.172</code>). Across the 36 long-sequence shapes (<code>L = 32768, 33344</code>), Torch Flash latencies remain within <strong>&lt;1%</strong> across both machines, whereas Notebook FA2 is <strong>2.84× to 4.84×</strong> faster than deployment-node FA2—winning all 24 configurations with <code>D ∈ {48, 64, 80, 96}</code> and losing all 12 configurations with <code>D ∈ {112, 128}</code>:</p>
+<div aria-label="Data table, Head Dim (DD, atL=33344,H=32L=33344, H=32), Deploy Torch (ms)" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col" style="text-align: right;">Head Dim (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math>, at <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>33344</mn><mo separator="true">,</mo><mi>H</mi><mo>=</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">L=33344, H=32</annotation></semantics></math>)</th>
+<th scope="col" style="text-align: right;">Deploy Torch (ms)</th>
+<th scope="col" style="text-align: right;">Notebook Torch (ms)</th>
+<th scope="col" style="text-align: right;">Deploy FA2 (ms)</th>
+<th scope="col" style="text-align: right;">Notebook FA2 (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><strong>48</strong></td>
+<td style="text-align: right;">112.008</td>
+<td style="text-align: right;">111.949</td>
+<td style="text-align: right;">337.589</td>
+<td style="text-align: right;"><strong>105.330</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>80</strong></td>
+<td style="text-align: right;">156.402</td>
+<td style="text-align: right;">156.736</td>
+<td style="text-align: right;">467.207</td>
+<td style="text-align: right;"><strong>131.361</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>128</strong></td>
+<td style="text-align: right;"><strong>185.820</strong></td>
+<td style="text-align: right;"><strong>185.976</strong></td>
+<td style="text-align: right;">951.494</td>
+<td style="text-align: right;">196.730</td>
+</tr>
+</tbody>
+</table></div>
+<h5>Packed Variable-Length (<code>varlen</code>) Control</h5>
+<p>Finally, we benchmarked packed variable-length attention on the deployment node (comparing private <code>torch.ops.aten._flash_attention_forward.default</code> against <code>flash_attn_varlen_func</code> across two mutually masked segments; 1 warm-up, 3 timed runs):</p>
+<div aria-label="Data table, Segment Lengths, Heads ×DD" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Segment Lengths</th>
+<th scope="col" style="text-align: right;">Heads × <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></th>
+<th scope="col" style="text-align: right;">Torch Packed (ms)</th>
+<th scope="col" style="text-align: right;">External FA2 Packed (ms)</th>
+<th scope="col" style="text-align: right;">FA2 / Torch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>256 + 128</code></td>
+<td style="text-align: right;"><code>16 × 48</code></td>
+<td style="text-align: right;"><strong>0.0141</strong></td>
+<td style="text-align: right;">0.0320</td>
+<td style="text-align: right;">2.28×</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>256 + 128</code></td>
+<td style="text-align: right;"><code>32 × 128</code></td>
+<td style="text-align: right;"><strong>0.0334</strong></td>
+<td style="text-align: right;">0.0987</td>
+<td style="text-align: right;">2.95×</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>33,344 + 16,672</code></td>
+<td style="text-align: right;"><code>16 × 48</code></td>
+<td style="text-align: right;"><strong>72.118</strong></td>
+<td style="text-align: right;">215.047</td>
+<td style="text-align: right;">2.98×</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>33,344 + 16,672</code></td>
+<td style="text-align: right;"><code>32 × 128</code></td>
+<td style="text-align: right;"><strong>232.893</strong></td>
+<td style="text-align: right;">1,192.999</td>
+<td style="text-align: right;">5.12×</td>
+</tr>
+</tbody>
+</table></div>
+<p>A separate question is whether packing a short conditioning segment with a long sequence saves time over two separate calls within the same backend. Informal conversation measurements on Torch Flash for H3's <code>[33304, 40]</code> split show <strong>~41.35 ms</strong> (packed) vs. <strong>~41.16 ms</strong> (two separate calls), whereas packing two short sequences yields <strong>~0.0297 ms</strong> vs. <strong>~0.0814 ms</strong>. When a long sequence dominates compute, fusing a tiny auxiliary segment yields negligible savings.</p>
+</div></details>
+    </article>
+    <div class="reading-notes"><article class="reading-note"><h3>Why put layer normalization before attention?</h3><p>In a post-norm transformer, gradients near the output can be large at initialization. A learning-rate warm-up helps control those early updates. Moving normalization inside the residual block gives gradients a direct path through the network and can make training less sensitive to warm-up.</p><a class="text-link" href="https://proceedings.mlr.press/v119/xiong20b.html" target="_blank" rel="noopener noreferrer">Xiong et al., ICML 2020</a></article><article class="reading-note"><h3>What shape does a diffusion sample trace?</h3><p>Track one sample from noise to image and project its trajectory into three dimensions. In the ODE samplers studied by Chen and colleagues, the path looks nearly straight at the start and end, with most of the bending in the middle. This helps explain why the choice of sampling times matters when only a few model evaluations are available.</p><a class="text-link" href="https://arxiv.org/abs/2405.11326" target="_blank" rel="noopener noreferrer">Chen et al., ICML 2024</a></article><article class="reading-note"><h3>How can one vision transformer use different patch sizes?</h3><p>Changing the patch size changes both the token count and the shape of the embedding weights. FlexiViT uses a pseudoinverse of the image-resizing operator to adapt those weights. Sampling different patch sizes during training then lets the same model run at different compute budgets.</p><a class="text-link" href="https://arxiv.org/abs/2212.08013" target="_blank" rel="noopener noreferrer">Beyer et al., FlexiViT</a></article><!-- GENERATED LATEX NOTES --></div>
+    <aside class="notes-gallery" aria-labelledby="gallery-title"><h3 id="gallery-title">Photo gallery</h3><p>Photographs from ICCV in Paris and travels in Dali and Tsingtao.</p><a class="text-link" href="https://jiachenlei.github.io/gallery.html">Browse photographs</a></aside>
+  </div>
+</section></main><footer><div class="wrap footer-inner"><span>© 2026 Jiachen Lei</span><div><a href="mailto:jiachenleiii@gmail.com">Email</a><a href="https://scholar.google.com/citations?user=IPA0DP4AAAAJ">Google Scholar</a><a href="https://github.com/jiachenlei">GitHub</a></div></div></footer></body></html>

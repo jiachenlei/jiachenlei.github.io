@@ -1,0 +1,17 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{researchnote}[2026/12/05 Research note typography]
+\RequirePackage[paperwidth=7.2in,paperheight=8.5in,margin=0.72in]{geometry}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage{xcolor}
+\RequirePackage[pdfusetitle]{hyperref}
+\definecolor{noteblue}{HTML}{294CBB}
+\hypersetup{colorlinks=true,urlcolor=noteblue}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.4em}
+\newcommand{\makenotetitle}{%
+  {\color{noteblue}\sffamily\small RESEARCH NOTE\par}%
+  \vspace{.4em}{\LARGE\bfseries\@title\par}%
+  {\@author\par}\vspace{.35em}{\color{noteblue}\hrule}\vspace{.65em}}

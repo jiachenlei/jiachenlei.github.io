@@ -1,0 +1,4 @@
+{
+  "title": "Why scale query–key dot products?",
+  "summary": "Dividing by the square root of the head dimension stabilizes the variance of independent query–key scores. A worked example compares this with dividing by the full dimension when the vectors align."
+}

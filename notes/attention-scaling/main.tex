@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage{researchnote}
+\title{Why scale query--key dot products?}
+\author{Jiachen Lei}
+\begin{document}
+\makenotetitle
+
+A single attention score sums one contribution from every coordinate of
+a query and a key. What happens to that sum as the head gets wider?
+
+\section*{Independent coordinates}
+Suppose the entries of $q,k\in\mathbb{R}^d$ are independent, with mean zero
+and variance one. Each product $q_i k_i$ then has variance one. The
+variances add, so
+\[
+  \operatorname{Var}(q^\top k)=d,
+  \qquad
+  \operatorname{Var}\!\left(\frac{q^\top k}{\sqrt d}\right)=1.
+\]
+Dividing by $\sqrt d$ keeps the typical spread of the logits stable.
+Without scaling, a wider head can send more extreme scores into softmax.
+
+\section*{Aligned queries and keys}
+Now take a deliberately different case: let every entry of both vectors
+equal one. Their dot product is $d$. At $d=64$, the three scores are
+\[
+  q^\top k=64, \qquad
+  \frac{q^\top k}{\sqrt d}=8, \qquad
+  \frac{q^\top k}{d}=1 .
+\]
+Dividing by $d$ averages the coordinate contributions. This controls
+the scale of strongly aligned vectors, while also shrinking the spread
+of the independent scores considered above.
+
+\smallskip
+\noindent\href{https://spaces.ac.cn/archives/8823}{Reading: discussion of attention scaling}
+\end{document}
