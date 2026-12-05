@@ -9,8 +9,9 @@
     Install this file at site/gallery.html in jiachenlei/jiachenlei.github.io.
     Upload images under site/photos/. Each subfolder automatically becomes an album.
     For example: site/photos/ICCV 2023/Paris.jpg. Nested folders are supported.
-    To choose different folders, edit PHOTO_FOLDERS in the script below.
-    The public GitHub API supplies the file list. No token or build changes are needed.
+    The Pages build scans the folders specified in gallery-index below. Folder names
+    are relative to the published site: "photos" corresponds to site/photos/.
+    The embedded photo list is generated. Edit the folders array to change the scan roots.
   -->
   <style>
     :root{color-scheme:light;--ink:#18212d;--muted:#526174;--blue:#294cbb;--line:#dce1e8;--paper:#f6f8fb;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -82,11 +83,9 @@
       <p id="status" role="status" aria-live="polite">Loading photographs…</p>
       <div class="controls">
         <label id="album-choice" hidden>Album <select id="filter"></select></label>
-        <button type="button" id="retry" class="control" hidden>Try again</button>
       </div>
     </div>
     <noscript><p>Enable JavaScript to browse the photo albums.</p></noscript>
-    <p id="notice" class="notice" hidden></p>
     <div id="albums"></div>
   </main>
   <footer><div class="wrap">Jiachen Lei</div></footer>
@@ -102,18 +101,30 @@
       </div>
     </div>
   </dialog>
+  <script type="application/json" id="gallery-index">{
+  "folders": [
+    "photos"
+  ],
+  "photos": [
+    "photos/dali/iwEcAqNqcGcDAQTRD8AF0QvQBrApAHDxhY0X_QlQXEo8hA4AB9MAAAABUJC6OggACaJpbQoAC9IAIWC1 (1).jpg",
+    "photos/dali/iwEcAqNqcGcDAQTRD8AF0QvQBrBp-nDvG43hLQlQXEkC0O0AB9MAAAABUJC6OggACaJpbQoAC9IAMnUv (1).jpg",
+    "photos/dali/iwEcAqNqcGcDAQTRD8AF0QvQBrBvDnHwXLAYpAlQXEhm1u0AB9MAAAABUJC6OggACaJpbQoAC9IAGVJH (1).jpg",
+    "photos/dali/iwEcAqNqcGcDAQTRD8AF0QvQBrCWi0AAWRLWEglQXEhnHf8AB9MAAAABUJC6OggACaJpbQoAC9IADzET (1).jpg",
+    "photos/dali/iwEcAqNqcGcDAQTRD8AF0QvQBrCzQ7thghow4AlQXEi-C7AAB9MAAAABUJC6OggACaJpbQoAC9IAHHWK (1).jpg",
+    "photos/dali/iwEcAqNqcGcDAQTRD8AF0QvQBrCzWCRh8z0Q2glQXEoAh50AB9MAAAABUJC6OggACaJpbQoAC9IAGgpt (1).jpg",
+    "photos/dali/iwEeAqNqcGcDAQTRD8AF0QvQBrBEKUvNghA8wAlQXEkCjOwAB9MAAAABUJC6OggACaJpbQoAC9IAFEn7 (1).jpg",
+    "photos/iccv/4F3C99FD-6D05-45AF-B74C-D2BB6E30602B_1_105_c.jpeg",
+    "photos/iccv/6c487bf041d90dcf3217fdd31c8fd4b.jpg",
+    "photos/iccv/ICCV2023.jpg",
+    "photos/tsingtao/iwEcAqNqcGcDAQTRCQwF0QwQBrBUNC8Q962TvAlQXEq3zBwAB9MAAAABUJC6OggACaJpbQoAC9IAB4J9 (1).jpg",
+    "photos/tsingtao/iwEdAqNqcGcDAQTRC9AF0Q_ABrA7eVGduJasYglQXErnnqcAB9MAAAABUJC6OggACaJpbQoAC9IADaEJ (1).jpg"
+  ]
+}</script>
   <script>
     "use strict";
 
-    // Paths are relative to the repository root. Add or remove folders here.
-    const PHOTO_FOLDERS = ["site/photos"];
-    const REPOSITORY = "jiachenlei/jiachenlei.github.io";
-    const BRANCH = "master";
-
-    const roots = [...new Set(PHOTO_FOLDERS.map(p => p.replace(/^\/+|\/+$/g, "")).filter(Boolean))];
-    const imageFile = /\.(avif|gif|jpe?g|jfif|png|webp)$/i;
+    const { folders: roots, photos: photoPaths } = JSON.parse(document.getElementById("gallery-index").textContent);
     const compare = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" }).compare;
-    const cacheKey = ["photo-gallery-v1", REPOSITORY, BRANCH, ...roots].join("|");
     const $ = id => document.getElementById(id);
     const albumsNode = $("albums");
     const filter = $("filter");
@@ -129,74 +140,8 @@
       return el;
     }
     function plural(n, noun) { return n + " " + noun + (n === 1 ? "" : "s"); }
-    function encodePath(path) { return path.split("/").map(encodeURIComponent).join("/"); }
-    function ownerRoot(path) {
-      return roots.find(root => path.startsWith(root + "/"));
-    }
-    function pickImages(entries) {
-      return entries.filter(e => e.type === "blob" && imageFile.test(e.path) &&
-        ownerRoot(e.path) && !e.path.split("/").some(part => part.startsWith(".")))
-        .map(e => ({ path: e.path, sha: e.sha }));
-    }
-
-    async function tree(ref, recursive = false) {
-      const url = "https://api.github.com/repos/" + REPOSITORY + "/git/trees/" +
-        encodeURIComponent(ref) + (recursive ? "?recursive=1" : "");
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 18000);
-      try {
-        const res = await fetch(url, { signal: controller.signal, credentials: "omit" });
-        if (!res.ok) {
-          if (res.status === 429 || res.headers.get("x-ratelimit-remaining") === "0") {
-            throw new Error("GitHub’s request limit has been reached. Please try again later.");
-          }
-          throw new Error("The photo list could not be loaded from GitHub.");
-        }
-        const result = await res.json();
-        if (!Array.isArray(result.tree)) throw new Error("GitHub returned an unreadable photo list.");
-        return result;
-      } finally {
-        clearTimeout(timeout);
-      }
-    }
-
-    async function discover() {
-      const listing = await tree(BRANCH, true);
-      if (!listing.truncated) return pickImages(listing.tree);
-
-      // For large repositories, walk only branches leading to configured albums.
-      const pending = [{ ref: listing.sha, path: "" }];
-      const images = [];
-      while (pending.length) {
-        const dir = pending.pop();
-        const part = await tree(dir.ref);
-        if (part.truncated) throw new Error("GitHub could not return the entire folder listing.");
-        for (const entry of part.tree) {
-          if (entry.path.startsWith(".")) continue;
-          const path = dir.path ? dir.path + "/" + entry.path : entry.path;
-          if (entry.type === "tree" && roots.some(root =>
-              path === root || path.startsWith(root + "/") || root.startsWith(path + "/"))) {
-            pending.push({ ref: entry.sha, path });
-          } else if (entry.type === "blob" && ownerRoot(path) && imageFile.test(path)) {
-            images.push({ path, sha: entry.sha });
-          }
-        }
-      }
-      return images;
-    }
-
-    function getUrls(photo) {
-      const raw = "https://raw.githubusercontent.com/" + REPOSITORY + "/" +
-        encodePath(BRANCH) + "/" + encodePath(photo.path) + "?v=" + encodeURIComponent(photo.sha);
-      // site/ is deployed at the Pages root. The existing build also copies static/.
-      const published = photo.path.startsWith("site/") ? photo.path.slice(5) :
-        photo.path.startsWith("static/") ? photo.path : null;
-      if (published && location.hostname === "jiachenlei.github.io") {
-        const local = new URL("./" + encodePath(published), location.href);
-        local.search = "?v=" + encodeURIComponent(photo.sha);
-        return [local.href, raw];
-      }
-      return [raw];
+    function photoUrl(path) {
+      return "./" + path.split("/").map(encodeURIComponent).join("/");
     }
 
     function albumTitle(folder) {
@@ -206,9 +151,10 @@
       return label.split("/").map(part => part.replace(/[_-]+/g, " ")).join(" / ");
     }
     function photoTitle(photo, index) {
-      const filename = photo.path.split("/").pop().replace(/\.[^.]+$/, "");
+      const filename = photo.split("/").pop().replace(/\.[^.]+$/, "");
       const cameraName = /^(?:(?:img|dscf?|pxl|dji)[-_ ]?\d|[a-f\d-]{20,}$|\d{7,}$)/i.test(filename);
-      if (cameraName || (filename.length > 42 && !filename.includes(" "))) return "Photograph " + (index + 1);
+      const stem = filename.replace(/ \(\d+\)$/, "");
+      if (cameraName || (stem.length > 42 && !stem.includes(" "))) return "Photograph " + (index + 1);
       return filename.replace(/[_-]+/g, " ").trim() || "Photograph " + (index + 1);
     }
 
@@ -217,13 +163,10 @@
       image.alt = label;
       image.decoding = "async";
       if (!fullSize) image.loading = "lazy";
-      const urls = getUrls(photo);
-      let next = 1;
       image.onerror = () => {
-        if (next < urls.length) { image.src = urls[next++]; return; }
         image.replaceWith(element(fullSize ? "p" : "span", "missing-photo", "Photo unavailable"));
       };
-      image.src = urls[0];
+      image.src = photoUrl(photo);
       return image;
     }
 
@@ -236,7 +179,7 @@
       $("viewer-title").textContent = label;
       $("position").textContent = albumTitle(folder) + " · " + (activeIndex + 1) + " of " + photos.length;
       $("stage").replaceChildren(picture(photo, label, true));
-      $("original").href = getUrls(photo).slice(-1)[0];
+      $("original").href = photoUrl(photo);
       $("previous").hidden = $("next").hidden = photos.length < 2;
       if (!viewer.open) viewer.showModal();
     }
@@ -248,9 +191,9 @@
     }
     function render(photos) {
       groups = new Map();
-      const sorted = photos.slice().sort((a, b) => compare(a.path, b.path));
+      const sorted = photos.slice().sort((a, b) => compare(a, b));
       for (const photo of sorted) {
-        const folder = photo.path.slice(0, photo.path.lastIndexOf("/"));
+        const folder = photo.slice(0, photo.lastIndexOf("/"));
         if (!groups.has(folder)) groups.set(folder, []);
         groups.get(folder).push(photo);
       }
@@ -287,34 +230,7 @@
       applyFilter();
     }
 
-    function cachedListing() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(cacheKey));
-        if (saved && Number.isFinite(saved.time) && Array.isArray(saved.photos) &&
-            saved.photos.every(p => p && typeof p.path === "string" && typeof p.sha === "string" && ownerRoot(p.path))) return saved;
-      } catch { /* A gallery also works with browser storage disabled. */ }
-      return null;
-    }
-    async function load(force = false) {
-      $("retry").hidden = $("notice").hidden = true;
-      const cached = cachedListing();
-      if (!force && cached && Date.now() - cached.time < 120000) { render(cached.photos); return; }
-      try {
-        const photos = await discover();
-        render(photos);
-        try { localStorage.setItem(cacheKey, JSON.stringify({ time: Date.now(), photos })); } catch {}
-      } catch (error) {
-        if (cached) render(cached.photos);
-        else $("status").textContent = "Photographs could not be loaded.";
-        const reason = error.name === "AbortError" || error instanceof TypeError ?
-          "Check your connection and try again." : error.message;
-        $("notice").textContent = (cached ? "Showing the last saved list. " : "") + reason;
-        $("notice").hidden = $("retry").hidden = false;
-      }
-    }
-
     filter.addEventListener("change", applyFilter);
-    $("retry").addEventListener("click", () => load(true));
     $("close").addEventListener("click", () => viewer.close());
     $("previous").addEventListener("click", () => showPhoto(activeAlbum, activeIndex - 1));
     $("next").addEventListener("click", () => showPhoto(activeAlbum, activeIndex + 1));
@@ -325,7 +241,7 @@
       }
     });
     viewer.addEventListener("close", () => $("stage").replaceChildren());
-    load();
+    render(photoPaths);
   </script>
 </body>
 </html>

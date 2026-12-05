@@ -124,6 +124,40 @@ def compile_note(folder, target):
     return date, article
 
 
+def index_gallery(staging):
+    page = staging / "gallery.html"
+    if not page.is_file():
+        return
+    html = page.read_text(encoding="utf-8")
+    marker = '<script type="application/json" id="gallery-index">'
+    before, opening, rest = html.partition(marker)
+    if not opening:
+        return  # An independently authored gallery needs no index.
+    original, closing, after = rest.partition("</script>")
+    if not closing:
+        raise ValueError("gallery.html has an unclosed gallery-index script")
+    index = json.loads(original)
+    folders = index["folders"]
+    if not isinstance(folders, list) or not all(isinstance(f, str) for f in folders):
+        raise ValueError("gallery-index folders must be a list of directory names")
+
+    formats = {".avif", ".gif", ".jpg", ".jpeg", ".jfif", ".png", ".webp"}
+    photos = set()
+    for folder in folders:
+        relative = Path(folder)
+        if not relative.parts or relative.is_absolute() or any(part.startswith(".") for part in relative.parts):
+            raise ValueError(f"Gallery folder must be a relative, visible site directory: {folder!r}")
+        for item in (staging / relative).rglob("*"):
+            path = item.relative_to(staging)
+            if item.suffix.lower() in formats and item.is_file() and not any(p.startswith(".") for p in path.parts):
+                photos.add(path.as_posix())
+
+    index["photos"] = sorted(photos)
+    data = json.dumps(index, ensure_ascii=False).replace("<", "\\u003c")
+    page.write_text(before + opening + data + closing + after, encoding="utf-8")
+    print(f"Indexed {len(photos)} gallery photos.")
+
+
 def build():
     home = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
     if home.count(MARKER) != 1:
@@ -142,6 +176,7 @@ def build():
         if (ROOT / "CNAME").is_file():
             shutil.copy2(ROOT / "CNAME", staging / "CNAME")
         shutil.copytree(ROOT / "site", staging, dirs_exist_ok=True)
+        index_gallery(staging)
         notes = []
         inputs = ROOT / "notes"
         for folder in sorted(inputs.iterdir()) if inputs.is_dir() else []:
