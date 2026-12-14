@@ -12,8 +12,11 @@ import struct
 import subprocess
 import sys
 import tempfile
+from html.parser import HTMLParser
+from http.client import HTTPException
 from pathlib import Path
 from urllib.parse import quote
+from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 MARKER = "<!-- GENERATED LATEX NOTES -->"
@@ -158,6 +161,68 @@ def index_gallery(staging):
     print(f"Indexed {len(photos)} gallery photos.")
 
 
+class VisitorTable(HTMLParser):
+    """Read aggregate counts from the public Flag Counter country table."""
+
+    def __init__(self):
+        super().__init__()
+        self.countries = {}
+        self.cells = []
+        self.code = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "tr":
+            self.cells = []
+            self.code = None
+        elif tag == "td":
+            self.cells.append("")
+        elif tag == "a":
+            match = re.search(r"/detail30/([A-Za-z0-9-]+)/", dict(attrs).get("href") or "")
+            if match:
+                self.code = match.group(1).lower()
+
+    def handle_data(self, data):
+        if self.cells:
+            self.cells[-1] += data
+
+    def handle_endtag(self, tag):
+        if tag != "tr" or not self.code or len(self.cells) < 5:
+            return
+        name = self.cells[3].strip()
+        visitors = self.cells[4].strip().replace(",", "")
+        if name and visitors.isdecimal():
+            self.countries[self.code] = {"name": name, "visitors": int(visitors), "code": self.code}
+
+
+def add_visitor_totals(staging):
+    # Only the small, live page-view counter records visits.
+    script = staging / "visitors.js"
+    if not script.exists() or os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    source = script.read_text(encoding="utf-8")
+    marker = "/* VISITOR_TOTALS */ null"
+    match = re.search(r'https://s05\.flagcounter\.com/countries/[A-Za-z0-9]+/', source)
+    if not match or marker not in source:
+        return
+    try:
+        with urlopen(match.group(), timeout=10) as response:
+            report = response.read(1_000_000).decode("utf-8", errors="replace")
+    except (OSError, HTTPException) as error:
+        print(f"Visitor snapshot unavailable ({error}). Keeping the live counter and report link.")
+        return
+    table = VisitorTable()
+    table.feed(report)
+    if not table.countries:
+        print("Country totals unavailable. Keeping the live counter and report link.")
+        return
+    snapshot = {
+        "date": datetime.datetime.now(datetime.timezone.utc).date().isoformat(),
+        "countries": sorted(table.countries.values(), key=lambda row: -row["visitors"]),
+    }
+    data = json.dumps(snapshot).replace("<", "\\u003c")
+    script.write_text(source.replace(marker, data), encoding="utf-8")
+
+
 def build():
     home = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
     if home.count(MARKER) != 1:
@@ -177,6 +242,7 @@ def build():
             shutil.copy2(ROOT / "CNAME", staging / "CNAME")
         shutil.copytree(ROOT / "site", staging, dirs_exist_ok=True)
         index_gallery(staging)
+        add_visitor_totals(staging)
         notes = []
         inputs = ROOT / "notes"
         for folder in sorted(inputs.iterdir()) if inputs.is_dir() else []:

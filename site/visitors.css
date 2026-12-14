@@ -1,0 +1,84 @@
+#visitor-map {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  max-width: 100%;
+  margin: 2.5rem auto 1.5rem;
+  padding: 0 1rem;
+  color: #233b54;
+  font: 15px/1.45 Georgia, Helvetica, Arial, Verdana, sans-serif, Times;
+}
+#visitor-map a { color: #224b8d; text-decoration: none; }
+#visitor-map a:hover { border: 0; text-decoration: underline; }
+#visitor-map .atlas { display: flex; align-items: center; max-width: 100%; }
+#visitor-map canvas {
+  display: block;
+  width: min(216px, 54vw);
+  height: auto;
+  aspect-ratio: 1;
+  cursor: grab;
+  touch-action: pan-y;
+}
+#visitor-map canvas:active { cursor: grabbing; }
+#visitor-map button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  color: #224b8d;
+  font: inherit;
+  text-align: left;
+}
+#visitor-map .atlas button {
+  width: 30px;
+  height: 42px;
+  text-align: center;
+  font-size: 24px;
+  color: #70849d;
+}
+#visitor-map button:hover { color: #142d4a; }
+#visitor-map :focus-visible { outline: 2px solid #366591; outline-offset: 2px; }
+#visitor-map figcaption { width: 212px; max-width: 100%; }
+#visitor-map strong { font-size: 18px; color: #172c40; }
+#visitor-map time { display: block; font-size: 13px; color: #586c80; }
+#visitor-map .locations {
+  margin: .6rem 0;
+  list-style: none;
+  padding: 0;
+  max-height: 10rem;
+  overflow-y: auto;
+  font-variant-numeric: tabular-nums;
+}
+#visitor-map li { margin: 0; border-bottom: 1px solid #e3ebf1; }
+#visitor-map li:first-child { border-top: 1px solid #e3ebf1; }
+#visitor-map li > * {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: .27rem 0;
+}
+#visitor-map li > button:focus-visible { outline-offset: -2px; }
+#visitor-map li button:hover .place { text-decoration: underline; }
+#visitor-map .place { overflow-wrap: anywhere; }
+#visitor-map .place::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: .55rem;
+  border-radius: 50%;
+  background: #e9723c;
+  vertical-align: 1px;
+}
+#visitor-map .live-count { display: block; width: fit-content; margin-top: .5rem; }
+#visitor-map .live-count img { display: block; max-width: 100%; height: auto; }
+#visitor-map .sources { display: block; margin-top: .45rem; font-size: 14px; }
+#visitor-map .sources a + a { color: #586c80; }
+@media (max-width: 620px) {
+  #visitor-map { flex-direction: column; gap: .75rem; padding: 0; }
+  #visitor-map figcaption { text-align: center; }
+  #visitor-map .live-count { margin-inline: auto; }
+}
